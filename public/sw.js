@@ -1,4 +1,4 @@
-const CACHE_NAME = 'car-service-v4';
+const CACHE_NAME = 'car-service-v5';
 const APP_SHELL = [
     '/offline.html',
     '/manifest.webmanifest',

@@ -144,17 +144,13 @@ const storeBuildVersion = (version) => {
 };
 
 const getServerBuildVersion = async () => {
-    const response = await fetch(`/build/manifest.json?update-check=${Date.now()}`, {
+    const response = await fetch(`/app-version?update-check=${Date.now()}`, {
         cache: 'no-store',
         headers: { 'Cache-Control': 'no-cache' },
     });
-    const manifest = await response.json();
-    const files = Object.values(manifest)
-        .map((entry) => entry.file)
-        .filter(Boolean)
-        .sort();
+    const release = await response.json();
 
-    return files.join('|');
+    return release.version;
 };
 
 const showUpdatePrompt = () => {
@@ -184,8 +180,8 @@ const showSystemUpdateNotification = async (registration) => {
 
     await registration.showNotification('Доступно обновление «Автосервиса»', {
         body: 'Откройте приложение и нажмите «Обновить сейчас».',
-        icon: '/icons/icon-192.png',
-        badge: '/icons/icon-192.png',
+        icon: '/icons/icon-192-wrench-v2.png',
+        badge: '/icons/icon-192-wrench-v2.png',
         tag: 'car-service-update',
         renotify: true,
     });

@@ -58,11 +58,20 @@ class ExampleTest extends TestCase
         $this->assertStringContainsString('registration.update()', $installScript);
         $this->assertStringContainsString('showNotification', $installScript);
         $this->assertStringContainsString('SKIP_WAITING', $serviceWorker);
-        $this->assertStringContainsString('car-service-v4', $serviceWorker);
+        $this->assertStringContainsString('car-service-v5', $serviceWorker);
         $this->assertFileExists(public_path('sw.js'));
         $this->assertFileExists(public_path('offline.html'));
         $this->assertSame('/icons/icon-192-wrench-v2.png', $manifest['icons'][0]['src']);
         $this->assertFileExists(public_path('icons/icon-192-wrench-v2.png'));
         $this->assertFileExists(public_path('icons/icon-512-wrench-v2.png'));
+    }
+
+    public function test_application_version_endpoint_is_not_cached(): void
+    {
+        $response = $this->get('/app-version')
+            ->assertOk()
+            ->assertJsonStructure(['version']);
+
+        $this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
     }
 }
