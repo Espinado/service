@@ -3,7 +3,6 @@
 use App\Models\Client;
 use App\Models\RepairOrder;
 use App\Models\Vehicle;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -48,14 +47,6 @@ new class extends Component
             ->get();
     }
 
-    public function logout(): void
-    {
-        Auth::logout();
-        request()->session()->invalidate();
-        request()->session()->regenerateToken();
-
-        $this->redirectRoute('login', navigate: true);
-    }
 };
 ?>
 
@@ -69,9 +60,6 @@ new class extends Component
 
             <div class="flex items-center gap-2">
                 <a href="{{ route('vehicles.create') }}" wire:navigate class="btn-primary">+ Автомобиль</a>
-                <button wire:click="logout" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">
-                    Выйти
-                </button>
             </div>
         </div>
     </header>

@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * A basic test example.
      */
@@ -17,13 +19,23 @@ class ExampleTest extends TestCase
         $response->assertRedirect('/dashboard');
     }
 
-    public function test_guest_can_open_login_page(): void
+    public function test_login_redirects_to_public_dashboard(): void
+    {
+        $response = $this->get('/login');
+
+        $response->assertRedirect('/dashboard');
+    }
+
+    public function test_guest_can_open_dashboard_and_vehicle_form(): void
     {
         $this->withoutVite();
 
-        $response = $this->get('/login');
+        $this->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Карточки автомобилей');
 
-        $response->assertOk();
-        $response->assertSee('Вход в систему');
+        $this->get('/vehicles/create')
+            ->assertOk()
+            ->assertSee('Новая карточка автомобиля');
     }
 }
