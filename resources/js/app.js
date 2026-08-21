@@ -1,23 +1,34 @@
-const INSTALL_DISMISSED_KEY = 'car-service-install-dismissed-at';
-const DISMISS_FOR_MS = 7 * 24 * 60 * 60 * 1000;
-
 let deferredInstallPrompt = null;
+let dismissedForPageLoad = false;
+let installedAppDetected = false;
 
 const isInstalled = () => (
-    window.matchMedia('(display-mode: standalone)').matches
+    installedAppDetected
+    || window.matchMedia('(display-mode: standalone)').matches
     || window.navigator.standalone === true
 );
+
+const detectInstalledApp = async () => {
+    if (isInstalled()) {
+        return true;
+    }
+
+    if ('getInstalledRelatedApps' in navigator) {
+        try {
+            const relatedApps = await navigator.getInstalledRelatedApps();
+            installedAppDetected = relatedApps.some((app) => app.platform === 'webapp');
+        } catch {
+            installedAppDetected = false;
+        }
+    }
+
+    return isInstalled();
+};
 
 const isIos = () => (
     /iphone|ipad|ipod/i.test(window.navigator.userAgent)
     && !window.MSStream
 );
-
-const wasRecentlyDismissed = () => {
-    const dismissedAt = Number(window.localStorage.getItem(INSTALL_DISMISSED_KEY) || 0);
-
-    return Date.now() - dismissedAt < DISMISS_FOR_MS;
-};
 
 const getInstallElements = () => ({
     prompt: document.getElementById('install-app-prompt'),
@@ -31,8 +42,8 @@ const hideInstallPrompt = () => {
     getInstallElements().prompt?.classList.add('hidden');
 };
 
-const showInstallPrompt = ({ ios = false } = {}) => {
-    if (isInstalled() || wasRecentlyDismissed()) {
+const showInstallPrompt = ({ ios = false, manual = false } = {}) => {
+    if (isInstalled() || dismissedForPageLoad) {
         return;
     }
 
@@ -45,6 +56,9 @@ const showInstallPrompt = ({ ios = false } = {}) => {
     if (ios) {
         elements.description.textContent = 'Нажмите «Поделиться», затем «На экран Домой».';
         elements.installButton.classList.add('hidden');
+    } else if (manual) {
+        elements.description.textContent = 'Откройте меню браузера и выберите «Установить приложение».';
+        elements.installButton.classList.add('hidden');
     } else {
         elements.description.textContent = 'Добавьте автосервис на телефон или компьютер для быстрого запуска.';
         elements.installButton.classList.remove('hidden');
@@ -54,11 +68,11 @@ const showInstallPrompt = ({ ios = false } = {}) => {
 };
 
 const dismissInstallPrompt = () => {
-    window.localStorage.setItem(INSTALL_DISMISSED_KEY, String(Date.now()));
+    dismissedForPageLoad = true;
     hideInstallPrompt();
 };
 
-const initializeInstallPrompt = () => {
+const initializeInstallPrompt = async () => {
     const elements = getInstallElements();
 
     if (!elements.prompt || elements.prompt.dataset.initialized === 'true') {
@@ -81,10 +95,18 @@ const initializeInstallPrompt = () => {
     elements.dismissButton?.addEventListener('click', dismissInstallPrompt);
     elements.closeButton?.addEventListener('click', dismissInstallPrompt);
 
+    if (await detectInstalledApp()) {
+        hideInstallPrompt();
+
+        return;
+    }
+
     if (isIos() && !isInstalled()) {
         showInstallPrompt({ ios: true });
     } else if (deferredInstallPrompt) {
         showInstallPrompt();
+    } else {
+        window.setTimeout(() => showInstallPrompt({ manual: true }), 1000);
     }
 };
 
@@ -96,7 +118,7 @@ window.addEventListener('beforeinstallprompt', (event) => {
 
 window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
-    window.localStorage.removeItem(INSTALL_DISMISSED_KEY);
+    installedAppDetected = true;
     hideInstallPrompt();
 });
 

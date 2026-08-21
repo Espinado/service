@@ -47,8 +47,13 @@ class ExampleTest extends TestCase
             flags: JSON_THROW_ON_ERROR,
         );
 
+        $installScript = file_get_contents(resource_path('js/app.js'));
+
+        $this->assertSame('Автосервис', $manifest['name']);
         $this->assertSame('standalone', $manifest['display']);
         $this->assertSame('/dashboard?source=pwa', $manifest['start_url']);
+        $this->assertStringContainsString('dismissedForPageLoad', $installScript);
+        $this->assertStringNotContainsString('localStorage', $installScript);
         $this->assertFileExists(public_path('sw.js'));
         $this->assertFileExists(public_path('offline.html'));
         $this->assertFileExists(public_path('icons/icon-192.png'));
