@@ -35,8 +35,9 @@ class DemoDataSeeder extends Seeder
         );
 
         $toyotaRepair = $toyota->repairOrders()->updateOrCreate(
-            ['received_at' => '2026-07-15', 'complaint' => 'Плановое техническое обслуживание'],
+            ['complaint' => 'Плановое техническое обслуживание'],
             [
+                'received_at' => '2026-07-15',
                 'mileage' => 185900,
                 'diagnosis' => 'Автомобиль исправен. Требуется замена масла и фильтров.',
                 'recommendations' => 'Проверить передние тормозные колодки через 5 000 км.',
@@ -83,8 +84,9 @@ class DemoDataSeeder extends Seeder
         );
 
         $golfRepair = $golf->repairOrders()->updateOrCreate(
-            ['received_at' => '2026-08-05', 'complaint' => 'Скрип при торможении'],
+            ['complaint' => 'Скрип при торможении'],
             [
+                'received_at' => '2026-08-05',
                 'mileage' => 92100,
                 'diagnosis' => 'Износ передних тормозных колодок.',
                 'status' => RepairOrder::STATUS_READY,
@@ -123,5 +125,76 @@ class DemoDataSeeder extends Seeder
                 'notes' => 'Клиент просит предварительно согласовывать дополнительные работы.',
             ],
         );
+
+        $additionalVehicles = [
+            [
+                'client' => ['name' => 'Елена Смирнова', 'phone' => '+371 20000004', 'email' => 'elena@example.com'],
+                'vehicle' => ['license_plate' => 'LP-4589', 'vin' => 'WBA3D31070F123456', 'make' => 'BMW', 'model' => '320d', 'year' => 2016, 'transmission' => 'automatic', 'mileage' => 128400, 'inspection_until' => '2027-03-22'],
+                'repair' => ['date' => '2026-06-18', 'mileage' => 127800, 'complaint' => 'Не работает кондиционер', 'diagnosis' => 'Недостаточное давление хладагента.', 'work' => 'Диагностика и заправка кондиционера', 'work_price' => 55, 'part' => 'Хладагент R134a', 'part_number' => 'R134A', 'part_quantity' => 1, 'part_price' => 38],
+            ],
+            [
+                'client' => ['name' => 'Николай Калныньш', 'phone' => '+371 20000005', 'email' => 'nikolajs@example.com'],
+                'vehicle' => ['license_plate' => 'RC-1122', 'vin' => 'TMBJG7NE5J0123456', 'make' => 'Škoda', 'model' => 'Octavia', 'year' => 2019, 'transmission' => 'manual', 'mileage' => 76400, 'inspection_until' => '2027-08-03'],
+                'repair' => ['date' => '2026-07-28', 'mileage' => 76050, 'complaint' => 'Плановая замена тормозной жидкости', 'diagnosis' => 'Срок эксплуатации жидкости превышен.', 'work' => 'Замена тормозной жидкости', 'work_price' => 32, 'part' => 'Тормозная жидкость DOT 4', 'part_number' => 'DOT4-1L', 'part_quantity' => 1, 'part_price' => 14],
+            ],
+            [
+                'client' => ['name' => 'Дмитрий Соколов', 'phone' => '+371 20000006', 'email' => null],
+                'vehicle' => ['license_plate' => 'JB-9087', 'vin' => 'WDD2120021A123456', 'make' => 'Mercedes-Benz', 'model' => 'E 220', 'year' => 2014, 'transmission' => 'automatic', 'mileage' => 214700, 'inspection_until' => '2026-12-14'],
+                'repair' => ['date' => '2026-08-09', 'mileage' => 214700, 'complaint' => 'Вибрация при движении', 'diagnosis' => 'Нарушена балансировка передних колёс.', 'work' => 'Балансировка четырёх колёс', 'work_price' => 40, 'part' => 'Балансировочные грузики', 'part_number' => 'WG-SET', 'part_quantity' => 1, 'part_price' => 8],
+            ],
+            [
+                'client' => ['name' => 'Ольга Берзиня', 'phone' => '+371 20000007', 'email' => 'olga@example.com'],
+                'vehicle' => ['license_plate' => 'HP-6614', 'vin' => 'SHSRE6750DU123456', 'make' => 'Honda', 'model' => 'CR-V', 'year' => 2013, 'transmission' => 'automatic', 'mileage' => 167300, 'inspection_until' => '2027-02-09'],
+                'repair' => ['date' => '2026-08-12', 'mileage' => 167300, 'complaint' => 'Стук в задней подвеске', 'diagnosis' => 'Изношены втулки заднего стабилизатора.', 'work' => 'Замена втулок заднего стабилизатора', 'work_price' => 48, 'part' => 'Комплект втулок стабилизатора', 'part_number' => 'STB-CRV-2', 'part_quantity' => 1, 'part_price' => 26],
+            ],
+            [
+                'client' => ['name' => 'Андрей Кузнецов', 'phone' => '+371 20000008', 'email' => 'andrey@example.com'],
+                'vehicle' => ['license_plate' => 'KV-3205', 'vin' => 'WF0XXXTTGXG123456', 'make' => 'Ford', 'model' => 'Transit', 'year' => 2017, 'transmission' => 'manual', 'mileage' => 238900, 'inspection_until' => '2027-05-26'],
+                'repair' => ['date' => '2026-08-18', 'mileage' => 238900, 'complaint' => 'Автомобиль плохо заводится', 'diagnosis' => 'Низкая ёмкость аккумулятора.', 'work' => 'Проверка и замена аккумулятора', 'work_price' => 25, 'part' => 'Аккумулятор 95 Ah', 'part_number' => 'BAT-95AH', 'part_quantity' => 1, 'part_price' => 135],
+            ],
+        ];
+
+        foreach ($additionalVehicles as $data) {
+            $client = Client::query()->updateOrCreate(
+                ['phone' => $data['client']['phone']],
+                ['name' => $data['client']['name'], 'email' => $data['client']['email']],
+            );
+
+            $vehicle = $client->vehicles()->updateOrCreate(
+                ['license_plate' => $data['vehicle']['license_plate']],
+                $data['vehicle'],
+            );
+
+            $repairData = $data['repair'];
+            $partTotal = $repairData['part_quantity'] * $repairData['part_price'];
+            $repair = $vehicle->repairOrders()->updateOrCreate(
+                ['complaint' => $repairData['complaint']],
+                [
+                    'received_at' => $repairData['date'],
+                    'mileage' => $repairData['mileage'],
+                    'diagnosis' => $repairData['diagnosis'],
+                    'status' => RepairOrder::STATUS_DELIVERED,
+                    'labor_total' => $repairData['work_price'],
+                    'parts_total' => $partTotal,
+                    'total' => $repairData['work_price'] + $partTotal,
+                    'completed_at' => $repairData['date'].' 16:00:00',
+                ],
+            );
+
+            $repair->works()->updateOrCreate(
+                ['description' => $repairData['work']],
+                ['quantity' => 1, 'unit_price' => $repairData['work_price'], 'total' => $repairData['work_price']],
+            );
+
+            $repair->parts()->updateOrCreate(
+                ['name' => $repairData['part']],
+                [
+                    'part_number' => $repairData['part_number'],
+                    'quantity' => $repairData['part_quantity'],
+                    'unit_price' => $repairData['part_price'],
+                    'total' => $partTotal,
+                ],
+            );
+        }
     }
 }
