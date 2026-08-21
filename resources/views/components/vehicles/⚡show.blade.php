@@ -53,12 +53,12 @@ new class extends Component
             <article class="rounded-2xl bg-white p-4 shadow-sm sm:p-6 lg:col-span-2">
                 <h2 class="text-lg font-bold">Автомобиль</h2>
                 <dl class="mt-5 grid gap-5 sm:grid-cols-2">
-                    <div><dt class="text-sm text-slate-500">Марка и модель</dt><dd class="mt-1 font-semibold">{{ $vehicle->make }} {{ $vehicle->model }}</dd></div>
-                    <div><dt class="text-sm text-slate-500">Год</dt><dd class="mt-1 font-semibold">{{ $vehicle->year ?? '—' }}</dd></div>
-                    <div><dt class="text-sm text-slate-500">Коробка передач</dt><dd class="mt-1 font-semibold">{{ $vehicle->transmissionLabel() }}</dd></div>
-                    <div><dt class="text-sm text-slate-500">VIN</dt><dd class="mt-1 font-mono font-semibold">{{ $vehicle->vin ?? '—' }}</dd></div>
-                    <div><dt class="text-sm text-slate-500">Текущий пробег</dt><dd class="mt-1 font-semibold">{{ $vehicle->mileage ? number_format($vehicle->mileage, 0, ',', ' ').' км' : '—' }}</dd></div>
-                    <div><dt class="text-sm text-slate-500">Техосмотр до</dt><dd class="mt-1 font-semibold">{{ $vehicle->inspection_until?->format('d.m.Y') ?? '—' }}</dd></div>
+                    <div><dt class="text-sm font-medium text-slate-500">Марка и модель</dt><dd class="mt-1 text-lg font-semibold">{{ $vehicle->make }} {{ $vehicle->model }}</dd></div>
+                    <div><dt class="text-sm font-medium text-slate-500">Год</dt><dd class="mt-1 text-lg font-semibold">{{ $vehicle->year ?? '—' }}</dd></div>
+                    <div><dt class="text-sm font-medium text-slate-500">Коробка передач</dt><dd class="mt-1 text-lg font-semibold">{{ $vehicle->transmissionLabel() }}</dd></div>
+                    <div><dt class="text-sm font-medium text-slate-500">VIN</dt><dd class="mt-1 break-all font-mono text-lg font-semibold">{{ $vehicle->vin ?? '—' }}</dd></div>
+                    <div><dt class="text-sm font-medium text-slate-500">Текущий пробег</dt><dd class="mt-1 text-lg font-semibold">{{ $vehicle->mileage ? number_format($vehicle->mileage, 0, ',', ' ').' км' : '—' }}</dd></div>
+                    <div><dt class="text-sm font-medium text-slate-500">Техосмотр до</dt><dd class="mt-1 text-lg font-semibold">{{ $vehicle->inspection_until?->format('d.m.Y') ?? '—' }}</dd></div>
                 </dl>
                 @if ($vehicle->notes)
                     <div class="mt-5 border-t border-slate-100 pt-5 text-sm text-slate-600">{{ $vehicle->notes }}</div>
@@ -68,7 +68,7 @@ new class extends Component
             <article class="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
                 <h2 class="text-lg font-bold">Владелец</h2>
                 <p class="mt-5 text-lg font-semibold">{{ $vehicle->client->name }}</p>
-                <a href="tel:{{ $vehicle->client->phone }}" class="mt-2 block text-blue-600">{{ $vehicle->client->phone }}</a>
+                <a href="tel:{{ $vehicle->client->phone }}" class="mt-2 block text-lg font-medium text-blue-600">{{ $vehicle->client->phone }}</a>
                 @if ($vehicle->client->email)
                     <a href="mailto:{{ $vehicle->client->email }}" class="mt-1 block text-sm text-blue-600">{{ $vehicle->client->email }}</a>
                 @endif
@@ -89,23 +89,23 @@ new class extends Component
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
                             <div class="flex items-center gap-3">
-                                <h3 class="font-bold">{{ $repair->received_at->format('d.m.Y') }}</h3>
-                                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{{ $this->statusLabel($repair->status) }}</span>
+                                <h3 class="text-lg font-bold">{{ $repair->received_at->format('d.m.Y') }}</h3>
+                                <span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700">{{ $this->statusLabel($repair->status) }}</span>
                             </div>
-                            <p class="mt-1 text-sm text-slate-500">{{ $repair->mileage ? number_format($repair->mileage, 0, ',', ' ').' км' : 'Пробег не указан' }}</p>
+                            <p class="mt-1 text-base text-slate-500">{{ $repair->mileage ? number_format($repair->mileage, 0, ',', ' ').' км' : 'Пробег не указан' }}</p>
                         </div>
                         <p class="text-xl font-bold">{{ number_format((float) $repair->total, 2, ',', ' ') }} €</p>
                     </div>
 
                     <div class="mt-5 grid gap-5 md:grid-cols-2">
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Обращение</p>
-                            <p class="mt-1 whitespace-pre-line text-sm">{{ $repair->complaint }}</p>
+                            <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Обращение</p>
+                            <p class="mt-1 whitespace-pre-line text-base leading-6">{{ $repair->complaint }}</p>
                         </div>
                         @if ($repair->diagnosis)
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Диагностика</p>
-                                <p class="mt-1 whitespace-pre-line text-sm">{{ $repair->diagnosis }}</p>
+                                <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Диагностика</p>
+                                <p class="mt-1 whitespace-pre-line text-base leading-6">{{ $repair->diagnosis }}</p>
                             </div>
                         @endif
                     </div>
@@ -113,8 +113,8 @@ new class extends Component
                     @if ($repair->works->isNotEmpty() || $repair->parts->isNotEmpty())
                         <div class="mt-5 grid gap-5 border-t border-slate-100 pt-5 md:grid-cols-2">
                             <div>
-                                <h4 class="text-sm font-bold">Выполненные работы</h4>
-                                <ul class="mt-2 space-y-1 text-sm text-slate-600">
+                                <h4 class="text-base font-bold">Выполненные работы</h4>
+                                <ul class="mt-2 space-y-2 text-base leading-6 text-slate-600">
                                     @forelse ($repair->works as $work)
                                         <li class="flex justify-between gap-3"><span>{{ $work->description }}</span><span>{{ number_format((float) $work->total, 2, ',', ' ') }} €</span></li>
                                     @empty
@@ -123,8 +123,8 @@ new class extends Component
                                 </ul>
                             </div>
                             <div>
-                                <h4 class="text-sm font-bold">Детали и материалы</h4>
-                                <ul class="mt-2 space-y-1 text-sm text-slate-600">
+                                <h4 class="text-base font-bold">Детали и материалы</h4>
+                                <ul class="mt-2 space-y-2 text-base leading-6 text-slate-600">
                                     @forelse ($repair->parts as $part)
                                         <li class="flex justify-between gap-3"><span>{{ $part->name }}</span><span>{{ number_format((float) $part->total, 2, ',', ' ') }} €</span></li>
                                     @empty
@@ -136,7 +136,7 @@ new class extends Component
                     @endif
 
                     @if ($repair->recommendations)
-                        <div class="mt-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
+                        <div class="mt-5 rounded-xl bg-amber-50 p-4 text-base leading-6 text-amber-900">
                             <strong>Рекомендации:</strong> {{ $repair->recommendations }}
                         </div>
                     @endif

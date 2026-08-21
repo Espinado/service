@@ -136,15 +136,15 @@ new class extends Component
     <main class="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-8 lg:px-8">
         <section class="grid grid-cols-3 gap-2 sm:gap-4">
             <article class="rounded-xl bg-white p-3 shadow-sm sm:rounded-2xl sm:p-5">
-                <p class="text-xs text-slate-500 sm:text-sm">Клиентов</p>
+                <p class="text-sm font-medium text-slate-500">Клиентов</p>
                 <p class="mt-1 text-2xl font-bold sm:mt-2 sm:text-3xl">{{ $this->stats['clients'] }}</p>
             </article>
             <article class="rounded-xl bg-white p-3 shadow-sm sm:rounded-2xl sm:p-5">
-                <p class="text-xs text-slate-500 sm:text-sm">Авто</p>
+                <p class="text-sm font-medium text-slate-500">Авто</p>
                 <p class="mt-1 text-2xl font-bold sm:mt-2 sm:text-3xl">{{ $this->stats['vehicles'] }}</p>
             </article>
             <article class="rounded-xl bg-white p-3 shadow-sm sm:rounded-2xl sm:p-5">
-                <p class="text-xs text-slate-500 sm:text-sm">В работе</p>
+                <p class="text-sm font-medium text-slate-500">В работе</p>
                 <p class="mt-1 text-2xl font-bold text-blue-600 sm:mt-2 sm:text-3xl">{{ $this->stats['active_repairs'] }}</p>
             </article>
         </section>
@@ -227,24 +227,24 @@ new class extends Component
                 <div class="divide-y divide-slate-100 md:hidden" wire:loading.class="opacity-50">
                     @foreach ($this->vehicles as $vehicle)
                         <a href="{{ route('vehicles.show', $vehicle) }}" wire:navigate wire:key="mobile-vehicle-{{ $vehicle->id }}"
-                            class="block p-4 transition active:bg-slate-50">
+                            class="block p-5 transition active:bg-slate-50">
                             <div class="flex items-start justify-between gap-3">
                                 <div>
-                                    <p class="text-lg font-bold text-blue-600">{{ $vehicle->license_plate }}</p>
-                                    <p class="font-semibold">{{ $vehicle->make }} {{ $vehicle->model }}</p>
+                                    <p class="text-xl font-bold text-blue-600">{{ $vehicle->license_plate }}</p>
+                                    <p class="text-lg font-semibold">{{ $vehicle->make }} {{ $vehicle->model }}</p>
                                 </div>
                                 <span class="text-2xl text-slate-300">›</span>
                             </div>
-                            <div class="mt-3 grid grid-cols-2 gap-3 text-sm">
+                            <div class="mt-4 grid grid-cols-2 gap-4 text-base leading-6">
                                 <div>
-                                    <p class="text-xs text-slate-400">Владелец</p>
+                                    <p class="text-sm font-medium text-slate-500">Владелец</p>
                                     <p class="font-medium">{{ $vehicle->client->name }}</p>
                                     <p class="text-slate-500">{{ $vehicle->client->phone }}</p>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-slate-400">Пробег</p>
+                                    <p class="text-sm font-medium text-slate-500">Пробег</p>
                                     <p class="font-medium">{{ $vehicle->mileage ? number_format($vehicle->mileage, 0, ',', ' ').' км' : '—' }}</p>
-                                    <p class="mt-1 text-xs text-slate-400">ТО до {{ $vehicle->inspection_until?->format('d.m.Y') ?? '—' }}</p>
+                                    <p class="mt-1 text-sm text-slate-500">ТО до {{ $vehicle->inspection_until?->format('d.m.Y') ?? '—' }}</p>
                                 </div>
                             </div>
                         </a>
