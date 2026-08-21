@@ -1,0 +1,49 @@
+{
+    "id": "/",
+    "name": "Карточки автосервиса",
+    "short_name": "Автосервис",
+    "description": "Клиенты, автомобили и история ремонтов автосервиса",
+    "lang": "ru",
+    "start_url": "/dashboard?source=pwa",
+    "scope": "/",
+    "display": "standalone",
+    "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+    "orientation": "any",
+    "background_color": "#f1f5f9",
+    "theme_color": "#2563eb",
+    "categories": ["business", "productivity", "utilities"],
+    "icons": [
+        {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Автомобили",
+            "short_name": "Автомобили",
+            "url": "/dashboard",
+            "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]
+        },
+        {
+            "name": "Добавить автомобиль",
+            "short_name": "Добавить",
+            "url": "/vehicles/create",
+            "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]
+        }
+    ]
+}

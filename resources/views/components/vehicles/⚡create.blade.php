@@ -114,16 +114,16 @@ new class extends Component
 ?>
 
 <div class="min-h-screen">
-    <header class="border-b border-slate-200 bg-white">
-        <div class="mx-auto flex max-w-5xl items-center gap-4 px-4 py-4 sm:px-6">
-            <a href="{{ route('dashboard') }}" wire:navigate class="text-sm font-medium text-blue-600">← Назад</a>
-            <h1 class="text-xl font-bold">Новая карточка автомобиля</h1>
+    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div class="mx-auto flex max-w-5xl items-center gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
+            <a href="{{ route('dashboard') }}" wire:navigate class="shrink-0 text-sm font-medium text-blue-600">← Назад</a>
+            <h1 class="text-base font-bold sm:text-xl">Новая карточка автомобиля</h1>
         </div>
     </header>
 
-    <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <form wire:submit="save" class="space-y-6">
-            <section class="rounded-2xl bg-white p-6 shadow-sm">
+    <main class="mx-auto max-w-5xl px-3 py-4 sm:px-6 sm:py-8">
+        <form wire:submit="save" class="space-y-4 sm:space-y-6">
+            <section class="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
                 <h2 class="text-lg font-bold">Владелец</h2>
                 <div class="mt-4 flex flex-wrap gap-4">
                     <label class="flex items-center gap-2">
@@ -192,7 +192,7 @@ new class extends Component
                 @endif
             </section>
 
-            <section class="rounded-2xl bg-white p-6 shadow-sm">
+            <section class="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
                 <h2 class="text-lg font-bold">Автомобиль</h2>
                 <div class="mt-5 grid gap-5 sm:grid-cols-2">
                     <label class="block">
@@ -247,9 +247,9 @@ new class extends Component
                 </div>
             </section>
 
-            <div class="flex justify-end gap-3">
-                <a href="{{ route('dashboard') }}" wire:navigate class="btn-secondary">Отмена</a>
-                <button type="submit" class="btn-primary">
+            <div class="grid grid-cols-2 gap-3 sm:flex sm:justify-end">
+                <a href="{{ route('dashboard') }}" wire:navigate class="btn-secondary w-full sm:w-auto">Отмена</a>
+                <button type="submit" class="btn-primary w-full sm:w-auto">
                     <span wire:loading.remove>Создать карточку</span>
                     <span wire:loading>Сохранение…</span>
                 </button>

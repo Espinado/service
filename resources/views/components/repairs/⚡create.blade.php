@@ -118,19 +118,19 @@ new class extends Component
 ?>
 
 <div class="min-h-screen">
-    <header class="border-b border-slate-200 bg-white">
-        <div class="mx-auto flex max-w-5xl items-center gap-4 px-4 py-4 sm:px-6">
-            <a href="{{ route('vehicles.show', $vehicle) }}" wire:navigate class="text-sm font-medium text-blue-600">← Назад</a>
+    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div class="mx-auto flex max-w-5xl items-center gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
+            <a href="{{ route('vehicles.show', $vehicle) }}" wire:navigate class="shrink-0 text-sm font-medium text-blue-600">← Назад</a>
             <div>
-                <h1 class="text-xl font-bold">Новый ремонт</h1>
+                <h1 class="text-base font-bold sm:text-xl">Новый ремонт</h1>
                 <p class="text-sm text-slate-500">{{ $vehicle->license_plate }} · {{ $vehicle->make }} {{ $vehicle->model }}</p>
             </div>
         </div>
     </header>
 
-    <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <form wire:submit="save" class="space-y-6">
-            <section class="rounded-2xl bg-white p-6 shadow-sm">
+    <main class="mx-auto max-w-5xl px-3 py-4 sm:px-6 sm:py-8">
+        <form wire:submit="save" class="space-y-4 sm:space-y-6">
+            <section class="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
                 <h2 class="text-lg font-bold">Приём автомобиля</h2>
                 <div class="mt-5 grid gap-5 sm:grid-cols-3">
                     <label class="block">
@@ -163,7 +163,7 @@ new class extends Component
                 </div>
             </section>
 
-            <section class="rounded-2xl bg-white p-6 shadow-sm">
+            <section class="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
                 <div class="flex items-center justify-between">
                     <h2 class="text-lg font-bold">Выполненные работы</h2>
                     <button wire:click="addWork" type="button" class="text-sm font-semibold text-blue-600">+ Добавить</button>
@@ -174,13 +174,14 @@ new class extends Component
                             <input wire:model="works.{{ $index }}.description" placeholder="Название работы" class="field-input sm:col-span-7">
                             <input wire:model="works.{{ $index }}.quantity" type="number" min="0.01" step="0.01" placeholder="Кол-во" class="field-input sm:col-span-2">
                             <input wire:model="works.{{ $index }}.unit_price" type="number" min="0" step="0.01" placeholder="Цена €" class="field-input sm:col-span-2">
-                            <button wire:click="removeWork({{ $index }})" type="button" class="text-red-600 sm:col-span-1">×</button>
+                            <button wire:click="removeWork({{ $index }})" type="button"
+                                class="min-h-11 rounded-lg text-red-600 hover:bg-red-50 sm:col-span-1" aria-label="Удалить работу">×</button>
                         </div>
                     @endforeach
                 </div>
             </section>
 
-            <section class="rounded-2xl bg-white p-6 shadow-sm">
+            <section class="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
                 <div class="flex items-center justify-between">
                     <h2 class="text-lg font-bold">Детали и материалы</h2>
                     <button wire:click="addPart" type="button" class="text-sm font-semibold text-blue-600">+ Добавить</button>
@@ -192,7 +193,8 @@ new class extends Component
                             <input wire:model="parts.{{ $index }}.part_number" placeholder="Артикул" class="field-input sm:col-span-2">
                             <input wire:model="parts.{{ $index }}.quantity" type="number" min="0.01" step="0.01" placeholder="Кол-во" class="field-input sm:col-span-2">
                             <input wire:model="parts.{{ $index }}.unit_price" type="number" min="0" step="0.01" placeholder="Цена €" class="field-input sm:col-span-2">
-                            <button wire:click="removePart({{ $index }})" type="button" class="text-red-600 sm:col-span-1">×</button>
+                            <button wire:click="removePart({{ $index }})" type="button"
+                                class="min-h-11 rounded-lg text-red-600 hover:bg-red-50 sm:col-span-1" aria-label="Удалить деталь">×</button>
                             <label class="flex items-center gap-2 text-sm text-slate-600 sm:col-span-12">
                                 <input wire:model="parts.{{ $index }}.customer_supplied" type="checkbox"> Деталь предоставлена клиентом
                             </label>
@@ -201,7 +203,7 @@ new class extends Component
                 </div>
             </section>
 
-            <section class="rounded-2xl bg-white p-6 shadow-sm">
+            <section class="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
                 <h2 class="text-lg font-bold">Рекомендации</h2>
                 <div class="mt-5 grid gap-5 sm:grid-cols-2">
                     <label class="block sm:col-span-2">
@@ -223,9 +225,9 @@ new class extends Component
                 </div>
             </section>
 
-            <div class="flex justify-end gap-3">
-                <a href="{{ route('vehicles.show', $vehicle) }}" wire:navigate class="btn-secondary">Отмена</a>
-                <button type="submit" class="btn-primary">
+            <div class="grid grid-cols-2 gap-3 sm:flex sm:justify-end">
+                <a href="{{ route('vehicles.show', $vehicle) }}" wire:navigate class="btn-secondary w-full sm:w-auto">Отмена</a>
+                <button type="submit" class="btn-primary w-full sm:w-auto">
                     <span wire:loading.remove>Сохранить ремонт</span>
                     <span wire:loading>Сохранение…</span>
                 </button>

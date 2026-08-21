@@ -129,4 +129,31 @@ class VehicleCardTest extends TestCase
         $this->assertCount(1, $repair->parts);
         $this->assertSame(201000, $vehicle->fresh()->mileage);
     }
+
+    public function test_vehicle_list_can_be_paginated_and_sorted(): void
+    {
+        foreach (range(1, 12) as $number) {
+            $client = Client::query()->create([
+                'name' => "Клиент {$number}",
+                'phone' => sprintf('+371 2100%04d', $number),
+            ]);
+
+            $client->vehicles()->create([
+                'license_plate' => sprintf('AA-%04d', $number),
+                'make' => 'Toyota',
+                'model' => "Model {$number}",
+            ]);
+        }
+
+        Livewire::test('dashboard')
+            ->set('sortField', 'license_plate')
+            ->set('sortDirection', 'asc')
+            ->assertSee('AA-0001')
+            ->assertDontSee('AA-0012')
+            ->call('nextPage')
+            ->assertSee('AA-0012')
+            ->call('sortBy', 'license_plate')
+            ->assertSet('sortDirection', 'desc')
+            ->assertSee('AA-0012');
+    }
 }

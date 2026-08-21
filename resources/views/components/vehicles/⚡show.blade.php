@@ -28,26 +28,29 @@ new class extends Component
 ?>
 
 <div class="min-h-screen">
-    <header class="border-b border-slate-200 bg-white">
-        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-            <div class="flex items-center gap-4">
-                <a href="{{ route('dashboard') }}" wire:navigate class="text-sm font-medium text-blue-600">← Назад</a>
+    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
+            <div class="flex min-w-0 items-center gap-2 sm:gap-4">
+                <a href="{{ route('dashboard') }}" wire:navigate class="shrink-0 text-sm font-medium text-blue-600">← Назад</a>
                 <div>
-                    <h1 class="text-xl font-bold">{{ $vehicle->license_plate }}</h1>
-                    <p class="text-sm text-slate-500">{{ $vehicle->make }} {{ $vehicle->model }}</p>
+                    <h1 class="text-base font-bold sm:text-xl">{{ $vehicle->license_plate }}</h1>
+                    <p class="truncate text-xs text-slate-500 sm:text-sm">{{ $vehicle->make }} {{ $vehicle->model }}</p>
                 </div>
             </div>
-            <a href="{{ route('repairs.create', $vehicle) }}" wire:navigate class="btn-primary">+ Новый ремонт</a>
+            <a href="{{ route('repairs.create', $vehicle) }}" wire:navigate class="btn-primary shrink-0 px-3 py-2.5 text-sm sm:px-5 sm:py-3 sm:text-base">
+                <span class="sm:hidden">+ Ремонт</span>
+                <span class="hidden sm:inline">+ Новый ремонт</span>
+            </a>
         </div>
     </header>
 
-    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <main class="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-8">
         @if (session('success'))
             <div class="mb-6 rounded-xl bg-emerald-50 px-4 py-3 text-emerald-800">{{ session('success') }}</div>
         @endif
 
         <section class="grid gap-6 lg:grid-cols-3">
-            <article class="rounded-2xl bg-white p-6 shadow-sm lg:col-span-2">
+            <article class="rounded-2xl bg-white p-4 shadow-sm sm:p-6 lg:col-span-2">
                 <h2 class="text-lg font-bold">Автомобиль</h2>
                 <dl class="mt-5 grid gap-5 sm:grid-cols-2">
                     <div><dt class="text-sm text-slate-500">Марка и модель</dt><dd class="mt-1 font-semibold">{{ $vehicle->make }} {{ $vehicle->model }}</dd></div>
@@ -62,7 +65,7 @@ new class extends Component
                 @endif
             </article>
 
-            <article class="rounded-2xl bg-white p-6 shadow-sm">
+            <article class="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
                 <h2 class="text-lg font-bold">Владелец</h2>
                 <p class="mt-5 text-lg font-semibold">{{ $vehicle->client->name }}</p>
                 <a href="tel:{{ $vehicle->client->phone }}" class="mt-2 block text-blue-600">{{ $vehicle->client->phone }}</a>
@@ -82,7 +85,7 @@ new class extends Component
             </div>
 
             @forelse ($vehicle->repairOrders as $repair)
-                <article class="mb-4 rounded-2xl bg-white p-6 shadow-sm">
+                <article class="mb-4 rounded-2xl bg-white p-4 shadow-sm sm:p-6">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
                             <div class="flex items-center gap-3">

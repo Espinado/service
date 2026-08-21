@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563eb">
+    <title>Нет подключения — Автосервис</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            align-items: center;
+            background: #f1f5f9;
+            color: #0f172a;
+            display: flex;
+            font-family: system-ui, sans-serif;
+            justify-content: center;
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px;
+            text-align: center;
+        }
+        main {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgb(15 23 42 / 8%);
+            max-width: 420px;
+            padding: 40px 28px;
+            width: 100%;
+        }
+        img { height: 96px; width: 96px; }
+        h1 { font-size: 24px; margin: 20px 0 8px; }
+        p { color: #64748b; line-height: 1.5; margin: 0 0 24px; }
+        button {
+            background: #2563eb;
+            border: 0;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 12px 20px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <img src="/icons/icon-192.png" alt="">
+        <h1>Нет подключения</h1>
+        <p>Проверьте интернет-соединение и повторите попытку. Данные не были изменены.</p>
+        <button type="button" onclick="location.reload()">Попробовать снова</button>
+    </main>
+</body>
+</html>
