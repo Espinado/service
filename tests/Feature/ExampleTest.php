@@ -33,7 +33,9 @@ class ExampleTest extends TestCase
         $this->get('/dashboard')
             ->assertOk()
             ->assertSee('Карточки автомобилей')
-            ->assertSee('Доступно обновление');
+            ->assertSee('Доступно обновление')
+            ->assertSee('carVertical')
+            ->assertSee('Интеграция появится позже');
 
         $this->get('/vehicles/create')
             ->assertOk()

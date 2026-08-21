@@ -117,7 +117,7 @@ new class extends Component
 ?>
 
 <div class="min-h-screen">
-    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header class="sticky top-14 z-10 border-b border-slate-200 bg-white/95 backdrop-blur lg:top-0">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6 sm:py-4 lg:px-8">
             <div>
                 <p class="text-[10px] font-semibold uppercase tracking-widest text-blue-600 sm:text-xs">Автосервис</p>

@@ -20,7 +20,11 @@
     @livewireStyles
 </head>
 <body class="min-h-screen bg-slate-100 font-sans text-slate-900 antialiased">
-    {{ $slot }}
+    <x-sidebar />
+
+    <div class="min-h-screen pt-14 lg:pl-64 lg:pt-0">
+        {{ $slot }}
+    </div>
 
     <x-install-app-prompt />
 

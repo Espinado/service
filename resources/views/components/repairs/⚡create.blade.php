@@ -118,7 +118,7 @@ new class extends Component
 ?>
 
 <div class="min-h-screen">
-    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header class="sticky top-14 z-10 border-b border-slate-200 bg-white/95 backdrop-blur lg:top-0">
         <div class="mx-auto flex max-w-5xl items-center gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
             <a href="{{ route('vehicles.show', $vehicle) }}" wire:navigate class="shrink-0 text-sm font-medium text-blue-600">← Назад</a>
             <div>
