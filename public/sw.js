@@ -1,10 +1,10 @@
-const CACHE_NAME = 'car-service-v3';
+const CACHE_NAME = 'car-service-v4';
 const APP_SHELL = [
     '/offline.html',
     '/manifest.webmanifest',
-    '/icons/icon-192.png',
-    '/icons/icon-512.png',
-    '/icons/icon-maskable-512.png',
+    '/icons/icon-192-wrench-v2.png',
+    '/icons/icon-512-wrench-v2.png',
+    '/icons/icon-maskable-512-wrench-v2.png',
 ];
 
 self.addEventListener('install', (event) => {

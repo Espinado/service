@@ -58,10 +58,11 @@ class ExampleTest extends TestCase
         $this->assertStringContainsString('registration.update()', $installScript);
         $this->assertStringContainsString('showNotification', $installScript);
         $this->assertStringContainsString('SKIP_WAITING', $serviceWorker);
-        $this->assertStringContainsString('car-service-v3', $serviceWorker);
+        $this->assertStringContainsString('car-service-v4', $serviceWorker);
         $this->assertFileExists(public_path('sw.js'));
         $this->assertFileExists(public_path('offline.html'));
-        $this->assertFileExists(public_path('icons/icon-192.png'));
-        $this->assertFileExists(public_path('icons/icon-512.png'));
+        $this->assertSame('/icons/icon-192-wrench-v2.png', $manifest['icons'][0]['src']);
+        $this->assertFileExists(public_path('icons/icon-192-wrench-v2.png'));
+        $this->assertFileExists(public_path('icons/icon-512-wrench-v2.png'));
     }
 }
