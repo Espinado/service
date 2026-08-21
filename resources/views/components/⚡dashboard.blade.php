@@ -134,48 +134,52 @@ new class extends Component
     </header>
 
     <main class="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-8 lg:px-8">
-        <section class="grid grid-cols-3 gap-2 sm:gap-4">
-            <article class="rounded-xl bg-white p-3 shadow-sm sm:rounded-2xl sm:p-5">
-                <p class="text-sm font-medium text-slate-500">Клиентов</p>
-                <p class="mt-1 text-2xl font-bold sm:mt-2 sm:text-3xl">{{ $this->stats['clients'] }}</p>
-            </article>
-            <article class="rounded-xl bg-white p-3 shadow-sm sm:rounded-2xl sm:p-5">
-                <p class="text-sm font-medium text-slate-500">Авто</p>
-                <p class="mt-1 text-2xl font-bold sm:mt-2 sm:text-3xl">{{ $this->stats['vehicles'] }}</p>
-            </article>
-            <article class="rounded-xl bg-white p-3 shadow-sm sm:rounded-2xl sm:p-5">
-                <p class="text-sm font-medium text-slate-500">В работе</p>
-                <p class="mt-1 text-2xl font-bold text-blue-600 sm:mt-2 sm:text-3xl">{{ $this->stats['active_repairs'] }}</p>
-            </article>
-        </section>
+        <div class="sticky top-[7.125rem] z-[5] -mx-3 bg-slate-100 px-3 sm:top-[8.125rem] sm:-mx-6 sm:px-6 lg:top-[4.5rem] lg:-mx-8 lg:px-8">
+            <section class="grid grid-cols-3 gap-2 sm:gap-4">
+                <article class="rounded-xl bg-white p-3 shadow-sm sm:rounded-2xl sm:p-5">
+                    <p class="text-sm font-medium text-slate-500">Клиентов</p>
+                    <p class="mt-1 text-2xl font-bold sm:mt-2 sm:text-3xl">{{ $this->stats['clients'] }}</p>
+                </article>
+                <article class="rounded-xl bg-white p-3 shadow-sm sm:rounded-2xl sm:p-5">
+                    <p class="text-sm font-medium text-slate-500">Авто</p>
+                    <p class="mt-1 text-2xl font-bold sm:mt-2 sm:text-3xl">{{ $this->stats['vehicles'] }}</p>
+                </article>
+                <article class="rounded-xl bg-white p-3 shadow-sm sm:rounded-2xl sm:p-5">
+                    <p class="text-sm font-medium text-slate-500">В работе</p>
+                    <p class="mt-1 text-2xl font-bold text-blue-600 sm:mt-2 sm:text-3xl">{{ $this->stats['active_repairs'] }}</p>
+                </article>
+            </section>
 
-        <section class="mt-4 overflow-hidden rounded-2xl bg-white shadow-sm sm:mt-8">
-            <div class="border-b border-slate-200 p-4 sm:flex sm:items-center sm:justify-between sm:p-5">
-                <div>
-                    <h2 class="text-lg font-bold">Автомобили</h2>
-                    <p class="text-sm text-slate-500">Поиск по номеру, VIN, владельцу или телефону</p>
+            <section class="mt-4 overflow-hidden rounded-t-2xl bg-white shadow-sm sm:mt-8">
+                <div class="border-b border-slate-200 p-4 sm:flex sm:items-center sm:justify-between sm:p-5">
+                    <div>
+                        <h2 class="text-lg font-bold">Автомобили</h2>
+                        <p class="text-sm text-slate-500">Поиск по номеру, VIN, владельцу или телефону</p>
+                    </div>
+
+                    <input wire:model.live.debounce.300ms="search" type="search" placeholder="Номер, VIN, владелец…"
+                        class="mt-4 w-full rounded-xl border border-slate-300 px-4 py-2.5 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 sm:mt-0 sm:w-80">
                 </div>
 
-                <input wire:model.live.debounce.300ms="search" type="search" placeholder="Номер, VIN, владелец…"
-                    class="mt-4 w-full rounded-xl border border-slate-300 px-4 py-2.5 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 sm:mt-0 sm:w-80">
-            </div>
+                <div class="flex items-center gap-2 border-b border-slate-100 p-3 md:hidden">
+                    <select wire:model.live="sortField" class="field-input py-2.5 text-sm">
+                        <option value="created_at">По дате добавления</option>
+                        <option value="license_plate">По номеру</option>
+                        <option value="make">По автомобилю</option>
+                        <option value="client">По владельцу</option>
+                        <option value="mileage">По пробегу</option>
+                        <option value="inspection_until">По техосмотру</option>
+                    </select>
+                    <button wire:click="sortBy('{{ $sortField }}')" type="button"
+                        class="shrink-0 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-lg"
+                        aria-label="Изменить направление сортировки">
+                        {{ $sortDirection === 'asc' ? '↑' : '↓' }}
+                    </button>
+                </div>
+            </section>
+        </div>
 
-            <div class="flex items-center gap-2 border-b border-slate-100 p-3 md:hidden">
-                <select wire:model.live="sortField" class="field-input py-2.5 text-sm">
-                    <option value="created_at">По дате добавления</option>
-                    <option value="license_plate">По номеру</option>
-                    <option value="make">По автомобилю</option>
-                    <option value="client">По владельцу</option>
-                    <option value="mileage">По пробегу</option>
-                    <option value="inspection_until">По техосмотру</option>
-                </select>
-                <button wire:click="sortBy('{{ $sortField }}')" type="button"
-                    class="shrink-0 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-lg"
-                    aria-label="Изменить направление сортировки">
-                    {{ $sortDirection === 'asc' ? '↑' : '↓' }}
-                </button>
-            </div>
-
+        <section class="overflow-hidden rounded-b-2xl bg-white shadow-sm">
             @if ($this->vehicles->isEmpty())
                 <div class="px-5 py-16 text-center text-slate-500">
                     {{ $search ? 'Ничего не найдено.' : 'Автомобилей пока нет.' }}

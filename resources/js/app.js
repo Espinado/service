@@ -1,4 +1,6 @@
 const BUILD_VERSION_KEY = 'car-service-build-version';
+const RELEASE_CHECK_INTERVAL_MS = 30 * 1000;
+const SERVICE_WORKER_CHECK_INTERVAL_MS = 5 * 60 * 1000;
 
 let deferredInstallPrompt = null;
 let dismissedForPageLoad = false;
@@ -8,6 +10,7 @@ let pendingBuildVersion = null;
 let reloadForUpdate = false;
 let updateDismissedForPageLoad = false;
 let updateNotificationShown = false;
+let releaseCheckInProgress = false;
 
 const isInstalled = () => (
     installedAppDetected
@@ -195,6 +198,12 @@ const announceUpdate = (registration, buildVersion = null) => {
 };
 
 const checkForBuildUpdate = async (registration) => {
+    if (releaseCheckInProgress) {
+        return;
+    }
+
+    releaseCheckInProgress = true;
+
     try {
         const serverVersion = await getServerBuildVersion();
         const storedVersion = readStoredBuildVersion();
@@ -210,6 +219,8 @@ const checkForBuildUpdate = async (registration) => {
         }
     } catch {
         // A failed update check must not block the application.
+    } finally {
+        releaseCheckInProgress = false;
     }
 };
 
@@ -285,10 +296,20 @@ const initializePwaUpdates = async () => {
         await registration.update();
         await checkForBuildUpdate(registration);
 
-        window.setInterval(() => {
+        const checkReleaseNow = () => checkForBuildUpdate(registration);
+        const checkEverythingNow = () => {
             registration.update();
-            checkForBuildUpdate(registration);
-        }, 15 * 60 * 1000);
+            checkReleaseNow();
+        };
+
+        window.setInterval(checkReleaseNow, RELEASE_CHECK_INTERVAL_MS);
+        window.setInterval(() => registration.update(), SERVICE_WORKER_CHECK_INTERVAL_MS);
+        window.addEventListener('focus', checkEverythingNow);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                checkEverythingNow();
+            }
+        });
     } catch {
         // Service worker support can be blocked by the browser or network.
     }
