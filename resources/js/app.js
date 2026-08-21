@@ -1,6 +1,13 @@
+const BUILD_VERSION_KEY = 'car-service-build-version';
+
 let deferredInstallPrompt = null;
 let dismissedForPageLoad = false;
 let installedAppDetected = false;
+let pendingServiceWorkerRegistration = null;
+let pendingBuildVersion = null;
+let reloadForUpdate = false;
+let updateDismissedForPageLoad = false;
+let updateNotificationShown = false;
 
 const isInstalled = () => (
     installedAppDetected
@@ -110,6 +117,187 @@ const initializeInstallPrompt = async () => {
     }
 };
 
+const getUpdateElements = () => ({
+    prompt: document.getElementById('update-app-prompt'),
+    updateButton: document.getElementById('update-app-button'),
+    dismissButton: document.getElementById('dismiss-update-app'),
+});
+
+const readStoredBuildVersion = () => {
+    try {
+        return window.localStorage.getItem(BUILD_VERSION_KEY);
+    } catch {
+        return null;
+    }
+};
+
+const storeBuildVersion = (version) => {
+    if (!version) {
+        return;
+    }
+
+    try {
+        window.localStorage.setItem(BUILD_VERSION_KEY, version);
+    } catch {
+        // Storage can be unavailable in private browsing modes.
+    }
+};
+
+const getServerBuildVersion = async () => {
+    const response = await fetch(`/build/manifest.json?update-check=${Date.now()}`, {
+        cache: 'no-store',
+        headers: { 'Cache-Control': 'no-cache' },
+    });
+    const manifest = await response.json();
+    const files = Object.values(manifest)
+        .map((entry) => entry.file)
+        .filter(Boolean)
+        .sort();
+
+    return files.join('|');
+};
+
+const showUpdatePrompt = () => {
+    if (updateDismissedForPageLoad) {
+        return;
+    }
+
+    hideInstallPrompt();
+    getUpdateElements().prompt?.classList.remove('hidden');
+};
+
+const hideUpdatePrompt = () => {
+    getUpdateElements().prompt?.classList.add('hidden');
+};
+
+const showSystemUpdateNotification = async (registration) => {
+    if (
+        updateNotificationShown
+        || !registration
+        || !('Notification' in window)
+        || Notification.permission !== 'granted'
+    ) {
+        return;
+    }
+
+    updateNotificationShown = true;
+
+    await registration.showNotification('Доступно обновление «Автосервиса»', {
+        body: 'Откройте приложение и нажмите «Обновить сейчас».',
+        icon: '/icons/icon-192.png',
+        badge: '/icons/icon-192.png',
+        tag: 'car-service-update',
+        renotify: true,
+    });
+};
+
+const announceUpdate = (registration, buildVersion = null) => {
+    pendingServiceWorkerRegistration = registration;
+    pendingBuildVersion = buildVersion || pendingBuildVersion;
+    showUpdatePrompt();
+    showSystemUpdateNotification(registration);
+};
+
+const checkForBuildUpdate = async (registration) => {
+    try {
+        const serverVersion = await getServerBuildVersion();
+        const storedVersion = readStoredBuildVersion();
+
+        if (!storedVersion) {
+            storeBuildVersion(serverVersion);
+
+            return;
+        }
+
+        if (storedVersion !== serverVersion) {
+            announceUpdate(registration, serverVersion);
+        }
+    } catch {
+        // A failed update check must not block the application.
+    }
+};
+
+const initializeUpdatePrompt = () => {
+    const elements = getUpdateElements();
+
+    if (!elements.prompt || elements.prompt.dataset.initialized === 'true') {
+        return;
+    }
+
+    elements.prompt.dataset.initialized = 'true';
+
+    elements.updateButton?.addEventListener('click', async () => {
+        if (!pendingBuildVersion) {
+            try {
+                pendingBuildVersion = await getServerBuildVersion();
+            } catch {
+                pendingBuildVersion = null;
+            }
+        }
+
+        storeBuildVersion(pendingBuildVersion);
+        reloadForUpdate = true;
+        hideUpdatePrompt();
+
+        const waitingWorker = pendingServiceWorkerRegistration?.waiting;
+
+        if (waitingWorker) {
+            waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+            window.setTimeout(() => window.location.reload(), 5000);
+        } else {
+            window.location.reload();
+        }
+    });
+
+    elements.dismissButton?.addEventListener('click', () => {
+        updateDismissedForPageLoad = true;
+        hideUpdatePrompt();
+    });
+
+    if (pendingServiceWorkerRegistration || pendingBuildVersion) {
+        showUpdatePrompt();
+    }
+};
+
+const monitorServiceWorker = (registration) => {
+    if (registration.waiting && navigator.serviceWorker.controller) {
+        announceUpdate(registration);
+    }
+
+    registration.addEventListener('updatefound', () => {
+        const installingWorker = registration.installing;
+
+        installingWorker?.addEventListener('statechange', () => {
+            if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                announceUpdate(registration);
+            }
+        });
+    });
+};
+
+const initializePwaUpdates = async () => {
+    if (!('serviceWorker' in navigator)) {
+        return;
+    }
+
+    try {
+        const registration = await navigator.serviceWorker.register('/sw.js', {
+            updateViaCache: 'none',
+        });
+
+        monitorServiceWorker(registration);
+        await registration.update();
+        await checkForBuildUpdate(registration);
+
+        window.setInterval(() => {
+            registration.update();
+            checkForBuildUpdate(registration);
+        }, 15 * 60 * 1000);
+    } catch {
+        // Service worker support can be blocked by the browser or network.
+    }
+};
+
 window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferredInstallPrompt = event;
@@ -122,16 +310,27 @@ window.addEventListener('appinstalled', () => {
     hideInstallPrompt();
 });
 
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js');
-    });
-}
-
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeInstallPrompt, { once: true });
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeInstallPrompt();
+        initializeUpdatePrompt();
+    }, { once: true });
 } else {
     initializeInstallPrompt();
+    initializeUpdatePrompt();
 }
 
-document.addEventListener('livewire:navigated', initializeInstallPrompt);
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloadForUpdate) {
+            window.location.reload();
+        }
+    });
+
+    window.addEventListener('load', initializePwaUpdates);
+}
+
+document.addEventListener('livewire:navigated', () => {
+    initializeInstallPrompt();
+    initializeUpdatePrompt();
+});

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'car-service-v2';
+const CACHE_NAME = 'car-service-v3';
 const APP_SHELL = [
     '/offline.html',
     '/manifest.webmanifest',
@@ -9,9 +9,7 @@ const APP_SHELL = [
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then((cache) => cache.addAll(APP_SHELL))
-            .then(() => self.skipWaiting()),
+        caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)),
     );
 });
 
@@ -46,6 +44,10 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
+    if (url.pathname === '/build/manifest.json') {
+        return;
+    }
+
     if (
         url.pathname.startsWith('/build/')
         || url.pathname.startsWith('/icons/')
@@ -60,4 +62,26 @@ self.addEventListener('fetch', (event) => {
             })),
         );
     }
+});
+
+self.addEventListener('message', (event) => {
+    if (event.data?.type === 'SKIP_WAITING') {
+        self.skipWaiting();
+    }
+});
+
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+
+    event.waitUntil(
+        self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+            const existingClient = clients.find((client) => 'focus' in client);
+
+            if (existingClient) {
+                return existingClient.focus();
+            }
+
+            return self.clients.openWindow('/dashboard');
+        }),
+    );
 });

@@ -32,7 +32,8 @@ class ExampleTest extends TestCase
 
         $this->get('/dashboard')
             ->assertOk()
-            ->assertSee('Карточки автомобилей');
+            ->assertSee('Карточки автомобилей')
+            ->assertSee('Доступно обновление');
 
         $this->get('/vehicles/create')
             ->assertOk()
@@ -48,12 +49,16 @@ class ExampleTest extends TestCase
         );
 
         $installScript = file_get_contents(resource_path('js/app.js'));
+        $serviceWorker = file_get_contents(public_path('sw.js'));
 
         $this->assertSame('Автосервис', $manifest['name']);
         $this->assertSame('standalone', $manifest['display']);
         $this->assertSame('/dashboard?source=pwa', $manifest['start_url']);
         $this->assertStringContainsString('dismissedForPageLoad', $installScript);
-        $this->assertStringNotContainsString('localStorage', $installScript);
+        $this->assertStringContainsString('registration.update()', $installScript);
+        $this->assertStringContainsString('showNotification', $installScript);
+        $this->assertStringContainsString('SKIP_WAITING', $serviceWorker);
+        $this->assertStringContainsString('car-service-v3', $serviceWorker);
         $this->assertFileExists(public_path('sw.js'));
         $this->assertFileExists(public_path('offline.html'));
         $this->assertFileExists(public_path('icons/icon-192.png'));
